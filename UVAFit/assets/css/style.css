@@ -1,0 +1,289 @@
+/* =========================================================
+   CSS GLOBAL DO SITE - UVA FIT
+   Arquivo utilizado por todas as páginas (Não alterar sem necessidade).
+   ========================================================= */
+
+:root {
+    --bg: #0f172a;
+    --surface: #111827;
+    --surface2: #1f2937;
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+    --primary: #22c55e;
+    --primary-dark: #16a34a;
+    --white: #ffffff;
+    --border: rgba(255,255,255,0.08);
+    --radius: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(180deg, #0f172a, #111827);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.site-header {
+    background: rgba(15, 23, 42, 0.95);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+}
+
+.header-content {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.main-nav ul {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    padding: 10px 14px;
+    border-radius: 20px;
+    color: var(--muted);
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    background: rgba(255,255,255,0.08);
+    color: var(--white);
+}
+
+.section {
+    padding: 70px 0;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+h1, h2, h3 {
+    line-height: 1.2;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #052e16;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    color: var(--white);
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    color: var(--white);
+}
+
+.btn-outline:hover {
+    background: rgba(255,255,255,0.06);
+}
+
+.site-footer {
+    margin-top: 40px;
+    padding: 25px 0;
+    border-top: 1px solid var(--border);
+    background: rgba(0,0,0,0.15);
+    text-align: center;
+    color: var(--muted);
+}
+
+.blank-page {
+    min-height: 55vh;
+}
+
+/* =========================================================
+   INDEX.PHP - PARTE DO GUSTAVO
+   ========================================================= */
+
+.hero-index {
+    padding: 90px 0 50px;
+}
+
+.hero-grid,
+.cards-grid,
+.highlight-grid {
+    display: grid;
+    gap: 24px;
+}
+
+.hero-grid {
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+}
+
+.cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.highlight-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+}
+
+.hero-text h1 {
+    font-size: 3rem;
+    margin-bottom: 18px;
+}
+
+.hero-text p,
+.info-card p,
+.hero-card p,
+.highlight-grid p {
+    color: var(--muted);
+}
+
+.hero-actions {
+    margin-top: 24px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.hero-card,
+.info-card,
+.feature-box,
+.cta-box {
+    background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+}
+
+.hero-card h2,
+.info-card h3 {
+    margin-bottom: 12px;
+}
+
+.info-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 14px;
+}
+
+.card-badge {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: rgba(34,197,94,0.15);
+    color: #86efac;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.feature-box ul {
+    display: grid;
+    gap: 12px;
+}
+
+.feature-box li {
+    background: rgba(255,255,255,0.04);
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.cta-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+@media (max-width: 900px) {
+    .hero-grid,
+    .cards-grid,
+    .highlight-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header-content,
+    .cta-box {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .main-nav ul {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .section,
+    .hero-index {
+        padding: 55px 0;
+    }
+
+    .hero-text h1 {
+        font-size: 2.2rem;
+    }
+
+    .main-nav a {
+        padding: 8px 10px;
+        font-size: 0.95rem;
+    }
+
+    .hero-card,
+    .info-card,
+    .feature-box,
+    .cta-box {
+        padding: 20px;
+    }
+
+    .info-card img {
+        height: 150px;
+    }
+}
